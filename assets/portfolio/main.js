@@ -236,3 +236,12 @@ sceneToggle.addEventListener('click', () => {
   document.querySelector('#scene-caption').textContent = evening ? 'An evening in the hills' : 'A little escape to the hills';
   sceneToggle.innerHTML = evening ? 'Bring back the daylight <span aria-hidden="true">☀</span>' : 'Bring on the evening <span aria-hidden="true">☾</span>';
 });
+
+// Touch and keyboard visitors can reveal the same color as hover.
+const colorToggle = document.querySelector('#color-toggle');
+colorToggle.addEventListener('click', () => {
+  const colored = colorToggle.getAttribute('aria-pressed') !== 'true';
+  colorToggle.setAttribute('aria-pressed', String(colored));
+  document.querySelector('.quiet-hills').classList.toggle('color-revealed', colored);
+  colorToggle.innerHTML = colored ? 'Show sketch <span aria-hidden="true">✳</span>' : 'Reveal color <span aria-hidden="true">✳</span>';
+});

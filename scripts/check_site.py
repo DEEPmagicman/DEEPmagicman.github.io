@@ -30,7 +30,10 @@ for ref in page.refs:
         if not (root / ref).is_file():
             page.errors.append(f'Missing local file: {ref}')
 for ref in re.findall(r"url\(['\"]?([^)'\"]+)", (root / 'assets/portfolio/style.css').read_text()):
-    if not ref.startswith(('https:', 'http:', 'data:')) and not (root / 'assets/portfolio' / ref).is_file():
+    if ref.startswith('#'):
+        if ref[1:] not in page.ids:
+            page.errors.append(f'Missing stylesheet fragment: {ref}')
+    elif not ref.startswith(('https:', 'http:', 'data:')) and not (root / 'assets/portfolio' / ref).is_file():
         page.errors.append(f'Missing stylesheet asset: {ref}')
 if '\u2014' in (root / 'index.html').read_text() or '\u2014' in (root / 'assets/portfolio/main.js').read_text():
     page.errors.append('An em dash remains in the portfolio copy')
