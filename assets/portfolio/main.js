@@ -1,0 +1,141 @@
+'use strict';
+// Enhancement only: all portfolio content remains available without JavaScript.
+document.documentElement.classList.add('js');
+const revealNodes = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealNodes.forEach(node => observer.observe(node));
+} else revealNodes.forEach(node => node.classList.add('is-visible'));
+
+const menu = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
+function closeMenu() { menu.setAttribute('aria-expanded', 'false'); navigation.classList.remove('is-open'); }
+menu.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  menu.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('is-open', open);
+});
+navigation.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+window.matchMedia('(min-width: 651px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+
+let toastTimer;
+function notify(message) {
+  const toast = document.querySelector('#toast');
+  clearTimeout(toastTimer); toast.textContent = message; toast.classList.add('visible');
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 3600);
+}
+
+document.querySelectorAll('[data-demo]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    document.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== button.dataset.demo; });
+  });
+});
+const saveButton = document.querySelector('#demo-save');
+saveButton.setAttribute('aria-pressed', 'false');
+saveButton.addEventListener('click', () => {
+  const saved = saveButton.getAttribute('aria-pressed') !== 'true';
+  saveButton.setAttribute('aria-pressed', String(saved));
+  saveButton.textContent = saved ? 'A little inspiration, saved. ✓' : 'Save a little inspiration +';
+  notify(saved ? 'A small interaction. A little delight.' : 'Ready for your next bit of inspiration.');
+});
+const payButton = document.querySelector('#demo-pay');
+let paymentReset;
+payButton.addEventListener('click', () => {
+  clearTimeout(paymentReset);
+  payButton.textContent = 'Demo complete ✓';
+  notify('Just an interface study. No payment was made.');
+  paymentReset = setTimeout(() => { payButton.textContent = 'Try the payment demo'; }, 3000);
+});
+const connectButton = document.querySelector('#demo-connect');
+connectButton.addEventListener('click', () => {
+  const offline = connectButton.getAttribute('aria-pressed') !== 'true';
+  connectButton.setAttribute('aria-pressed', String(offline));
+  connectButton.textContent = offline ? 'Reconnect' : 'Go offline';
+  document.querySelector('#offline-status').textContent = offline ? 'Offline. Your saved library is still here.' : 'Saved locally. Ready when you are.';
+  notify(offline ? 'Offline demo: your saved content stays available.' : 'Back online. Ready to sync.');
+});
+
+const projects = {
+  facetimeme: {
+    title: 'FaceTimeMe', subtitle: 'Video calling, real-time data, and backend support across platforms.',
+    context: 'An application with video-calling functionality and user flows supported by Firebase.',
+    contributions: ['Developed video-calling functionality using Agora and VoIP.', 'Used Firebase Firestore and Realtime Database to manage user flows.', 'Integrated Firebase Cloud Functions using Node.js for cross-platform token generation.'],
+    focus: 'My contribution connected the native calling experience with real-time data and supporting backend functions.'
+  },
+  cozie: {
+    title: 'Cozie', subtitle: 'Native Apple Watch development and HealthKit synchronization.',
+    context: 'An Apple Watch experience connected with a companion application.',
+    contributions: ['Developed a native Apple Watch application using a Swift app extension.', 'Integrated HealthKit to synchronize data with the application.'],
+    focus: 'This work extended the application into the Apple Watch ecosystem and connected it with HealthKit data.'
+  },
+  basidiamed: {
+    title: 'BasidiaMed', subtitle: 'Interactive web content and native course-purchase functionality.',
+    context: 'An iOS application with web-based interactive experiences and purchasable courses.',
+    contributions: ['Developed web-based interactive functionality inside a native WebView.', 'Integrated App Store in-app purchases for course purchases.'],
+    focus: 'My contribution brought together embedded web experiences and native App Store purchasing.'
+  },
+  speakeasy: {
+    title: 'Speakeasy', subtitle: 'My main project. Team leadership, client collaboration, and hands-on iOS engineering.',
+    context: 'Booking, ordering, and venue-management workflows bring several moving parts into one hospitality experience.',
+    contributions: ['Led the team and worked closely with the client.', 'Helped clarify product flows and guide web and backend structure with the team.', 'Implemented payment and in-person payment experiences, including Stripe integrations and Tap to Pay-related functionality.', 'Worked on App Clips, Universal Links, and Apple Wallet integrations.', 'Contributed to real-time data synchronization across application flows.', 'Implemented single sign-on involving Okta, Auth0, and SAML.'],
+    focus: 'My role connected client conversations, team decisions, and implementation. I helped align product flows and web/backend structure while contributing directly to the native app, payments, and Apple platform integrations.',
+    url: 'https://apps.apple.com/in/app/speakeasy-live/id1642351956'
+  },
+  confirmtkt: {
+    title: 'ConfirmTkt', subtitle: 'iOS contributions to booking workflows, payment integration, and app performance.',
+    context: 'A train-booking product with API-driven data workflows and payment interactions.',
+    contributions: ['Implemented REST API-driven create, read, update, and delete workflows.', 'Integrated PayU payment flows, including UPI.', 'Worked on performance improvements, memory usage, and application-size optimization.'],
+    focus: 'My work combined API integration and payment flows with attention to the resource constraints of a mobile application.',
+    url: 'https://apps.apple.com/in/app/confirmtkt-train-booking-app/id1037974704'
+  },
+  kukufm: {
+    title: 'Kuku FM', subtitle: 'iOS contributions to iPad interfaces and offline listening.',
+    context: 'An audio-content experience that needs to work across devices and beyond a continuous internet connection.',
+    contributions: ['Worked on iPad UI enhancements.', 'Contributed to local offline-download functionality using Core Data.'],
+    focus: 'My contribution focused on adapting the interface for iPad and supporting locally stored content for offline use.',
+    url: 'https://apps.apple.com/in/app/kuku-fm-audiobooks-stories/id1551919780'
+  }
+};
+const dialog = document.querySelector('#project-dialog');
+let dialogTrigger;
+function openProject(key, trigger) {
+  const project = projects[key];
+  if (!project) return;
+  dialogTrigger = trigger;
+  // All values below are authored locally, never visitor-supplied.
+  document.querySelector('#dialog-content').innerHTML = `<h2 id="dialog-title" class="dialog-title">${project.title}</h2><p class="dialog-subtitle">${project.subtitle}</p><div class="dialog-block"><h3>The product context</h3><p>${project.context}</p></div><div class="dialog-block"><h3>My contribution</h3><ul>${project.contributions.map(item => `<li>${item}</li>`).join('')}</ul></div><div class="dialog-block"><h3>Engineering focus</h3><p>${project.focus}</p></div><div class="dialog-footer"><p>Team contribution at Square Infosoft. The app is the work of a wider product team.</p><a href="${project.url || 'mailto:deepgandhi999@gmail.com'}" ${project.url ? 'target="_blank" rel="noopener"' : ''} class="button button-dark">${project.url ? 'View on the App Store' : 'Talk about this work'}</a></div>`;
+  dialog.showModal();
+}
+document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => openProject(button.dataset.project, button)));
+document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+});
+dialog.addEventListener('close', () => { if (dialogTrigger) dialogTrigger.focus(); });
+
+const email = 'deepgandhi999@gmail.com';
+document.querySelector('#copy-email').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(email); notify('Email copied. Let’s start a conversation.'); }
+  catch { notify('You can reach me at ' + email); }
+});
+const perspectives = ['Astrology: a little wonder, just for fun.', 'Books: a chance to borrow a different perspective.', 'Movies: a good reminder that the details tell the story.'];
+let perspectiveIndex = 0;
+document.querySelector('#curiosity-button').addEventListener('click', () => {
+  const note = document.querySelector('#curiosity-note');
+  note.hidden = false; note.textContent = perspectives[perspectiveIndex % perspectives.length]; perspectiveIndex++;
+});
+function updateTime() {
+  const time = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+  document.querySelector('#local-time').textContent = `${time} IST`;
+}
+updateTime(); setInterval(updateTime, 60000);
+document.querySelector('#year').textContent = new Date().getFullYear();

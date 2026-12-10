@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deepmagicman.github.io/sitemap.xml
