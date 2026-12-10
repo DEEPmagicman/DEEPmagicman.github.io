@@ -257,3 +257,38 @@ hillsArt.addEventListener('pointermove', event => {
   hillsArt.classList.add('is-revealing');
 }, { passive: true });
 hillsArt.addEventListener('pointerleave', () => hillsArt.classList.remove('is-revealing'));
+
+// Follow the system until the visitor chooses a theme; remember explicit choices.
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+const themeButton = document.querySelector('.theme-toggle');
+const themeSystemButton = document.querySelector('.theme-system');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+function activeTheme() { return document.documentElement.dataset.theme || (systemTheme.matches ? 'dark' : 'light'); }
+function updateThemeControls() {
+  const theme = activeTheme();
+  themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+  themeButton.title = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;
+  themeSystemButton.hidden = !document.documentElement.dataset.theme;
+  themeMeta.content = theme === 'dark' ? '#13251e' : '#f7f9f6';
+}
+function changeTheme(next, origin) {
+  const apply = () => {
+    if (next === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = next;
+    try { if (next === 'system') localStorage.removeItem('portfolio-theme'); else localStorage.setItem('portfolio-theme', next); } catch (e) {}
+    updateThemeControls();
+  };
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+  const rect = origin.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.documentElement.style.setProperty('--theme-x', `${x}px`);
+  document.documentElement.style.setProperty('--theme-y', `${y}px`);
+  document.documentElement.style.setProperty('--theme-radius', `${radius}px`);
+  document.startViewTransition(apply);
+}
+themeButton.addEventListener('click', () => changeTheme(activeTheme() === 'dark' ? 'light' : 'dark', themeButton));
+themeSystemButton.addEventListener('click', () => changeTheme('system', themeSystemButton));
+systemTheme.addEventListener('change', updateThemeControls);
+updateThemeControls();
