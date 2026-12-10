@@ -85,3 +85,25 @@ Refined the three App Store cards using Deep’s supplied descriptions, preservi
 - JoyCo: emphasizes gifting between students and teachers, understanding preferences, and choosing curated gifts. No additional personal implementation responsibilities are inferred.
 
 These details supplement the broader public App Store descriptions. The user asked for wording refinements and expressed a preference for the current design, so the visual structure remains intact.
+
+## Flagship ecosystem presentation
+
+Speakeasy is now presented as a consumer app, Manager app, App Clip, and web platform. Deep explicitly confirmed building the consumer app, Manager app, and App Clip. The featured story retains his confirmed team leadership, close client collaboration, flow clarification, and web/backend structure guidance. Resume-supported engineering details include Stripe, native Apple Pay, Tap to Pay-related functionality, App Clips for ordering, Wallet, Universal Links, SSO, real-time synchronization, performance, and application-size work.
+
+MySevaKart is the second main ecosystem, with Customer, Admin, and Rider apps for Mayapur’s devotees and local community. Describe the coordinated shopping, store-operation, and delivery roles. The comparison to large commerce/delivery services was interpreted as product breadth, not a claim of affiliation, equivalent scale, or a guaranteed delivery time. Its technology stack, individual implementation ownership, and results have not been supplied, so they are not inferred.
+
+Verified sources:
+- [Speakeasy consumer](https://apps.apple.com/in/app/speakeasy-events-irl/id1642351956)
+- [Speakeasy Manager](https://apps.apple.com/in/app/speakeasy-manager/id6443429728)
+- [Speakeasy web](https://www.speakeasygo.com), which currently redirects to spkeasy.com
+- [MySevaKart Customer](https://apps.apple.com/in/app/mysevakart-mayapur/id6794259586)
+- [MySevaKart Admin](https://apps.apple.com/in/app/mysevakart-admin/id6793419863)
+- [MySevaKart Rider](https://apps.apple.com/in/app/mysevakart-rider/id6794230112)
+
+The user’s [Parth portfolio reference](https://parth-bhensdadiya.vercel.app/) was reviewed in the browser. Adopted the principle of giving major projects substantial visual space, real product evidence, and direct store links. Kept Deep’s existing editorial typography and green palette. No reference-site code, personal details, portrait, metrics, or copy were reused.
+
+Five official App Store promotional screenshots are stored locally, with per-image sources in `assets/portfolio/projects/sources.json`. The App Clip has a clearly labeled original illustration because no production screenshot was supplied.
+
+Added soft hero/contact background glows, pointer-local card highlights, app-card lift, and link feedback. Pointer glow updates only for a fine pointer with hover and no reduced-motion preference. Touch requires no hover to discover content, and keyboard focus provides a corresponding card highlight. No continuous JavaScript animation loop or scroll listener was added. Existing reduced-motion rules are preserved and extended.
+
+Moment was suggested and then explicitly deferred by the user. It is not included in the site.

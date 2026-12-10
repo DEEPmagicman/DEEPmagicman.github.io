@@ -1,6 +1,6 @@
 # Deep Gandhi’s portfolio
 
-A custom, buildless portfolio for a Senior iOS Engineer & Team Lead. Designed for hiring teams and freelance clients, with nine project entries, production contributions, an interactive iOS-style study, public Swift demos, and direct contact links.
+A custom, buildless portfolio for a Senior iOS Engineer & Team Lead. Designed for hiring teams and freelance clients, with two flagship ecosystems, supporting project contributions, an interactive iOS-style study, public Swift demos, and direct contact links.
 
 ## Run locally
 
@@ -29,7 +29,7 @@ The root `index.html` and relative assets work directly on GitHub Pages. Push th
 - `docs/github-review.md`: the separately requested GitHub review and suggested profile improvements.
 - `docs/validation.md`: observed checks and remaining verification limits.
 
-The fictional `daily` interface and project artwork are original presentation studies, not production screenshots. Project contribution text is grounded in the supplied resumes, including the older resume for FaceTimeMe, Cozie, BasidiaMed, and Speakeasy SSO. No invented project metrics or endorsements.
+The fictional `daily` interface, App Clip concept, and smaller project artwork are original presentation studies. The five ecosystem images are promotional screenshots from official App Store listings, with sources in `assets/portfolio/projects/sources.json`. Project contribution text is grounded in the supplied resumes, including the older resume for FaceTimeMe, Cozie, BasidiaMed, and Speakeasy SSO. No invented project metrics or endorsements.
 
 ## Maintenance
 

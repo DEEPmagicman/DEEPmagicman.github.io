@@ -40,3 +40,14 @@ For deeper project stories, real approved product screenshots, team scope, and m
 - Inspected the new cards at desktop 1440 × 1000 and mobile 390 × 844. Document width also equals viewport width at 320 × 740. Links retain the three exact user-supplied App Store destinations.
 - Opened the updated Speakeasy dialog and checked its rendered leadership wording. No browser console errors or warnings were observed.
 - `npm run check` and `git diff --check` pass after these additions. No em dashes were introduced.
+
+## Flagship ecosystems and hover update
+
+- Inspected the reference site’s opening and selected-work cards in the browser. Used the project-evidence and visual-panel approach within the existing design.
+- Both ecosystem panels render at 1440 px; the new responsive layouts have no horizontal overflow at 320, 390, 768, and 1440 px. Inspected the customer product card and detailed dialog on mobile.
+- All five local App Store images loaded successfully in the browser. Each image includes alt text, width/height, lazy loading, and async decoding.
+- Speakeasy dialog now links to Consumer, Manager, and Web. MySevaKart dialog links to Customer, Admin, and Rider. Verified rendered labels and exact destination URLs.
+- Verified MySevaKart modal opening and Escape dismissal, the existing ConfirmTkt fallback link, and the new Speakeasy detail block.
+- Confirmed the pointer-local glow updates its CSS coordinate when interacting with an ecosystem. Decorative overlays use `pointer-events: none`. Reduced-motion and fine-pointer gating were inspected in source; OS preference emulation was not performed.
+- Browser console showed no errors or warnings. Fixed missing whitespace in a lead sentence when its line break is hidden on mobile.
+- `npm run check` and `git diff --check` passed. No em dashes or Moment entry were added. This revision has not been pushed.

@@ -64,6 +64,19 @@ connectButton.addEventListener('click', () => {
 });
 
 const projects = {
+  mysevakart: {
+    title: 'MySevaKart', subtitle: 'A main project connecting shopping, store operations, and delivery for the Mayapur community.',
+    context: 'A community commerce ecosystem for Mayapur’s devotees, residents, and visitors, with separate Customer, Admin, and Rider applications.',
+    contributionHeading: 'The three connected experiences',
+    contributions: ['Customer: browse groceries and daily essentials, place orders, and follow order status.', 'Admin: manage products, availability, incoming orders, and delivery coordination.', 'Rider: receive assigned orders, navigate pickup and delivery, and update delivery status.'],
+    focus: 'Three roles, one order journey. The customer experience connects with the store’s operational workflow and the rider’s delivery workflow. Each experience focuses on its own role while supporting the same community.',
+    attribution: 'One ecosystem serving the Mayapur community. App capabilities are described in the official listings.',
+    links: [
+      { label: 'Customer app', url: 'https://apps.apple.com/in/app/mysevakart-mayapur/id6794259586' },
+      { label: 'Admin app', url: 'https://apps.apple.com/in/app/mysevakart-admin/id6793419863' },
+      { label: 'Rider app', url: 'https://apps.apple.com/in/app/mysevakart-rider/id6794230112' }
+    ]
+  },
   facetimeme: {
     title: 'FaceTimeMe', subtitle: 'Video calling, real-time data, and backend support across platforms.',
     context: 'An application with video-calling functionality and user flows supported by Firebase.',
@@ -84,10 +97,14 @@ const projects = {
   },
   speakeasy: {
     title: 'Speakeasy', subtitle: 'My main project. Team leadership, client collaboration, and hands-on iOS engineering.',
-    context: 'Booking, ordering, and venue-management workflows bring several moving parts into one hospitality experience.',
-    contributions: ['Led the team and worked closely with the client.', 'Helped clarify product flows and guide web and backend structure with the team.', 'Implemented payment and in-person payment experiences, including Stripe integrations and Tap to Pay-related functionality.', 'Worked on App Clips, Universal Links, and Apple Wallet integrations.', 'Contributed to real-time data synchronization across application flows.', 'Implemented single sign-on involving Okta, Auth0, and SAML.'],
+    context: 'A connected hospitality ecosystem spanning the Speakeasy: Events & IRL consumer app, Speakeasy Manager, an App Clip for on-the-go ordering, and the web platform.',
+    contributions: ['Built the consumer app, Manager app, and App Clip.', 'Led the team and worked closely with the client.', 'Helped clarify product flows and guide web and backend structure with the team.', 'Implemented payment and in-person payment experiences, including Stripe card payments, native Apple Pay, and Stripe Terminal capabilities such as Tap to Pay-related functionality.', 'Worked on App Clips, Universal Links, and Apple Wallet integrations.', 'Contributed to real-time data synchronization across application flows.', 'Implemented single sign-on involving Okta, Auth0, and SAML.', 'Worked on app performance and application-size optimization.'],
     focus: 'My role connected client conversations, team decisions, and implementation. I helped align product flows and web/backend structure while contributing directly to the native app, payments, and Apple platform integrations.',
-    url: 'https://apps.apple.com/in/app/speakeasy-live/id1642351956'
+    links: [
+      { label: 'Consumer app', url: 'https://apps.apple.com/in/app/speakeasy-events-irl/id1642351956' },
+      { label: 'Manager app', url: 'https://apps.apple.com/in/app/speakeasy-manager/id6443429728' },
+      { label: 'Web platform', url: 'https://www.speakeasygo.com' }
+    ]
   },
   confirmtkt: {
     title: 'ConfirmTkt', subtitle: 'iOS contributions to booking workflows, payment integration, and app performance.',
@@ -111,7 +128,7 @@ function openProject(key, trigger) {
   if (!project) return;
   dialogTrigger = trigger;
   // All values below are authored locally, never visitor-supplied.
-  document.querySelector('#dialog-content').innerHTML = `<h2 id="dialog-title" class="dialog-title">${project.title}</h2><p class="dialog-subtitle">${project.subtitle}</p><div class="dialog-block"><h3>The product context</h3><p>${project.context}</p></div><div class="dialog-block"><h3>My contribution</h3><ul>${project.contributions.map(item => `<li>${item}</li>`).join('')}</ul></div><div class="dialog-block"><h3>Engineering focus</h3><p>${project.focus}</p></div><div class="dialog-footer"><p>Team contribution at Square Infosoft. The app is the work of a wider product team.</p><a href="${project.url || 'mailto:deepgandhi999@gmail.com'}" ${project.url ? 'target="_blank" rel="noopener"' : ''} class="button button-dark">${project.url ? 'View on the App Store' : 'Talk about this work'}</a></div>`;
+  document.querySelector('#dialog-content').innerHTML = `<h2 id="dialog-title" class="dialog-title">${project.title}</h2><p class="dialog-subtitle">${project.subtitle}</p><div class="dialog-block"><h3>The product context</h3><p>${project.context}</p></div><div class="dialog-block"><h3>${project.contributionHeading || 'My contribution'}</h3><ul>${project.contributions.map(item => `<li>${item}</li>`).join('')}</ul></div><div class="dialog-block"><h3>Engineering focus</h3><p>${project.focus}</p></div><div class="dialog-footer"><p>${project.attribution || 'Team contribution at Square Infosoft. The app is the work of a wider product team.'}</p>${project.links ? `<div class="dialog-product-links">${project.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener" class="button button-dark">${link.label}</a>`).join('')}</div>` : `<a href="${project.url || 'mailto:deepgandhi999@gmail.com'}" ${project.url ? 'target="_blank" rel="noopener"' : ''} class="button button-dark">${project.url ? 'View on the App Store' : 'Talk about this work'}</a>`}</div>`;
   dialog.showModal();
 }
 document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => openProject(button.dataset.project, button)));
@@ -139,3 +156,15 @@ function updateTime() {
 }
 updateTime(); setInterval(updateTime, 60000);
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Pointer-local glow: no tracking on touch, no scroll listener, no animation loop at rest.
+const glowQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const glowTargets = document.querySelectorAll('.glow-card, .store-project, .project-small');
+function trackGlow(event) {
+  if (!glowQuery.matches) return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--glow-x', `${event.clientX - rect.left}px`);
+  card.style.setProperty('--glow-y', `${event.clientY - rect.top}px`);
+}
+glowTargets.forEach(card => card.addEventListener('pointermove', trackGlow, { passive: true }));

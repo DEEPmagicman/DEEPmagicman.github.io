@@ -1,0 +1,42 @@
+[
+  {
+    "file": "speakeasy-consumer.jpg",
+    "app": "Speakeasy: Events & IRL",
+    "listing": "https://apps.apple.com/in/app/speakeasy-events-irl/id1642351956",
+    "image_source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/0e/73/740e7370-481f-66d4-7766-4f53cf543ca0/App_Store_Img_33.jpg/600x1300bb.jpg",
+    "retrieved": "2026-12-10",
+    "credit": "Official App Store promotional image. Product imagery and branding belong to their respective owners."
+  },
+  {
+    "file": "speakeasy-manager.jpg",
+    "app": "Speakeasy Manager",
+    "listing": "https://apps.apple.com/in/app/speakeasy-manager/id6443429728",
+    "image_source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5e/1a/ae/5e1aaebe-e2f0-0174-3a6a-48da01711122/Preview-_1_1.png/600x1300bb.jpg",
+    "retrieved": "2026-12-10",
+    "credit": "Official App Store promotional image. Product imagery and branding belong to their respective owners."
+  },
+  {
+    "file": "mysevakart-customer.jpg",
+    "app": "MySevaKart – Mayapur",
+    "listing": "https://apps.apple.com/in/app/mysevakart-mayapur/id6794259586",
+    "image_source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/69/57/db/6957db00-78b2-c6b4-b3d8-72332e114cf2/Frame_2147236647.png/600x1300bb.jpg",
+    "retrieved": "2026-12-10",
+    "credit": "Official App Store promotional image. Product imagery and branding belong to their respective owners."
+  },
+  {
+    "file": "mysevakart-admin.jpg",
+    "app": "MySevaKart Admin",
+    "listing": "https://apps.apple.com/in/app/mysevakart-admin/id6793419863",
+    "image_source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fa/9e/b7/fa9eb707-2d3c-b367-11c0-89555c966abd/6_1-Frame-en-3-2.png/600x1300bb.jpg",
+    "retrieved": "2026-12-10",
+    "credit": "Official App Store promotional image. Product imagery and branding belong to their respective owners."
+  },
+  {
+    "file": "mysevakart-rider.jpg",
+    "app": "MySevaKart Rider",
+    "listing": "https://apps.apple.com/in/app/mysevakart-rider/id6794230112",
+    "image_source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/75/33/30/753330b7-0646-3b2d-5260-b9cfc125f443/6_1-Frame-en-3-7.png/600x1300bb.jpg",
+    "retrieved": "2026-12-10",
+    "credit": "Official App Store promotional image. Product imagery and branding belong to their respective owners."
+  }
+]
