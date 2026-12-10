@@ -129,26 +129,35 @@ function openProject(key, trigger) {
   dialogTrigger = trigger;
   // All values below are authored locally, never visitor-supplied.
   document.querySelector('#dialog-content').innerHTML = `<h2 id="dialog-title" class="dialog-title">${project.title}</h2><p class="dialog-subtitle">${project.subtitle}</p><div class="dialog-block"><h3>The product context</h3><p>${project.context}</p></div><div class="dialog-block"><h3>${project.contributionHeading || 'My contribution'}</h3><ul>${project.contributions.map(item => `<li>${item}</li>`).join('')}</ul></div><div class="dialog-block"><h3>Engineering focus</h3><p>${project.focus}</p></div><div class="dialog-footer"><p>${project.attribution || 'Team contribution at Square Infosoft. The app is the work of a wider product team.'}</p>${project.links ? `<div class="dialog-product-links">${project.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener" class="button button-dark">${link.label}</a>`).join('')}</div>` : `<a href="${project.url || 'mailto:deepgandhi999@gmail.com'}" ${project.url ? 'target="_blank" rel="noopener"' : ''} class="button button-dark">${project.url ? 'View on the App Store' : 'Talk about this work'}</a>`}</div>`;
+  dialog.classList.remove('is-closing');
   dialog.showModal();
 }
 document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => openProject(button.dataset.project, button)));
-document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+let dialogClosing = false;
+function closeProject() {
+  if (!dialog.open || dialogClosing) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dialog.close(); return; }
+  dialogClosing = true;
+  dialog.classList.add('is-closing');
+  const finish = () => { if (dialog.open) dialog.close(); };
+  const animation = dialog.animate([
+    { opacity: 1, transform: 'translateY(0) scale(1)' },
+    { opacity: 0, transform: 'translateY(12px) scale(.98)' }
+  ], { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)' });
+  animation.finished.then(finish, finish);
+}
+document.querySelector('#close-dialog').addEventListener('click', closeProject);
+dialog.addEventListener('cancel', event => { event.preventDefault(); closeProject(); });
 dialog.addEventListener('click', event => {
   const bounds = dialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeProject();
 });
-dialog.addEventListener('close', () => { if (dialogTrigger) dialogTrigger.focus(); });
+dialog.addEventListener('close', () => { dialogClosing = false; dialog.classList.remove('is-closing'); if (dialogTrigger) dialogTrigger.focus(); });
 
 const email = 'deepgandhi999@gmail.com';
 document.querySelector('#copy-email').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(email); notify('Email copied. Let’s start a conversation.'); }
   catch { notify('You can reach me at ' + email); }
-});
-const perspectives = ['Astrology: a little wonder, just for fun.', 'Books: a chance to borrow a different perspective.', 'Movies: a good reminder that the details tell the story.'];
-let perspectiveIndex = 0;
-document.querySelector('#curiosity-button').addEventListener('click', () => {
-  const note = document.querySelector('#curiosity-note');
-  note.hidden = false; note.textContent = perspectives[perspectiveIndex % perspectives.length]; perspectiveIndex++;
 });
 function updateTime() {
   const time = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
@@ -168,3 +177,24 @@ function trackGlow(event) {
   card.style.setProperty('--glow-y', `${event.clientY - rect.top}px`);
 }
 glowTargets.forEach(card => card.addEventListener('pointermove', trackGlow, { passive: true }));
+
+// Animate the optional interests without changing native disclosure semantics.
+const favorites = document.querySelector('.favorites');
+const favoritesBody = favorites.querySelector('.favorites-body');
+let favoritesAnimation;
+favorites.querySelector('summary').addEventListener('click', event => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  event.preventDefault();
+  if (favoritesAnimation) favoritesAnimation.cancel();
+  const opening = !favorites.open;
+  if (opening) favorites.open = true;
+  const height = favoritesBody.scrollHeight;
+  favoritesAnimation = favoritesBody.animate(opening ? [
+    { height: '0px', opacity: 0, transform: 'translateY(-6px)' },
+    { height: `${height}px`, opacity: 1, transform: 'translateY(0)' }
+  ] : [
+    { height: `${height}px`, opacity: 1, transform: 'translateY(0)' },
+    { height: '0px', opacity: 0, transform: 'translateY(-6px)' }
+  ], { duration: opening ? 380 : 260, easing: opening ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.4,0,1,1)' });
+  favoritesAnimation.onfinish = () => { if (!opening) favorites.open = false; favoritesAnimation = null; };
+});
