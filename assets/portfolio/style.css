@@ -149,3 +149,28 @@ dialog[open]{animation:dialog-arrive .48s cubic-bezier(.22,1,.36,1) both}dialog[
 
 /* Soft December snowfall stays above the page but never blocks interaction. */
 .seasonal-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20;contain:strict}.snowflake{position:absolute;left:var(--snow-x);top:-12px;width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:#fff;box-shadow:0 0 2px 1px #8fa88d80;opacity:.65;animation:snowfall var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}@keyframes snowfall{0%{transform:translate3d(0,-10px,0)}50%{transform:translate3d(var(--snow-drift),50vh,0)}100%{transform:translate3d(0,calc(100vh + 25px),0)}}@media(prefers-reduced-motion:reduce){.seasonal-snow{display:none}}@media print{.seasonal-snow{display:none}}
+
+/* The introduction fills the opening screen without trapping the scroll. */
+@media screen{
+  .intro-band{min-height:calc(100vh - 112px);min-height:calc(100svh - 112px);position:relative;align-content:center;align-items:center;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,90px);padding-block:70px 110px;isolation:isolate}
+  .intro-band:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 48%,#dcebd26b,transparent 57%)}
+  .intro-band-heading>.eyebrow{display:flex;align-items:center;gap:11px;color:#637b58}
+  .intro-band-heading>.eyebrow span{font-size:1.4rem;line-height:1}
+  .intro-band h2{font-size:clamp(3.5rem,6vw,6.2rem);line-height:1.1;letter-spacing:-.065em;margin-top:25px}
+  .intro-band h2 em{font-size:1.06em}
+  .intro-band-note{font-size:.68rem;letter-spacing:.13em;color:#70816c;margin-top:30px}
+  .intro-band-copy{max-width:465px;padding-top:26px}
+  .intro-band-copy p{font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.85}
+  .intro-band-copy .text-link{margin-top:24px}
+  .intro-scroll{position:absolute;bottom:35px;left:0;display:inline-flex;align-items:center;gap:16px;color:#667963;font-size:.75rem;letter-spacing:.02em}
+  .intro-scroll span{width:30px;height:30px;display:grid;place-items:center;border:1px solid #bacbb2;border-radius:50%;font-size:1rem;transition:transform .3s var(--ease),background .3s}
+  .intro-scroll:hover span{transform:translateY(4px);background:#e4eedc}
+  .intro-band+.hero{padding-top:44px}
+}
+@media screen and (max-width:900px){.intro-band{min-height:calc(100vh - 94px);min-height:calc(100svh - 94px);gap:32px}.intro-band h2{font-size:clamp(3.2rem,7vw,4.8rem)}.intro-band-copy{padding-top:12px}}
+@media screen and (max-width:650px){.intro-band{min-height:calc(100vh - 83px);min-height:calc(100svh - 83px);grid-template-columns:1fr;align-content:center;gap:24px;padding-block:45px 88px}.intro-band h2{font-size:clamp(3rem,12vw,4.5rem);margin-top:18px}.intro-band-note{font-size:.6rem;margin-top:20px}.intro-band-copy{padding:0}.intro-band-copy p{font-size:1rem;line-height:1.75}.intro-band-copy .text-link{margin-top:17px}.intro-scroll{bottom:24px}.intro-band+.hero{padding-top:35px}}
+@media screen and (max-height:600px){.intro-band{min-height:calc(100vh - 83px);padding-block:35px 80px}.intro-band h2{font-size:clamp(2.6rem,5vw,4rem);margin-top:14px}.intro-band-note{margin-top:15px}.intro-band-copy p{font-size:1rem;line-height:1.6}.intro-scroll{bottom:20px}}
+@media(prefers-reduced-motion:reduce){.intro-scroll:hover span{transform:none}}
+
+/* A little storybook escape appears alongside the expanded interests. */
+.after-hours{align-items:start}.after-hours-aside{flex:0 1 40%;min-width:260px}.quiet-hills{display:none;margin:22px 0 0 55px;max-width:410px}.after-hours:has(.favorites[open]) .quiet-hills{display:block;animation:panel-in .5s var(--ease)}.quiet-hills-art{position:relative;isolation:isolate;border-radius:12px;overflow:hidden;background:#d7e5ce;aspect-ratio:16/9}.quiet-hills-art:after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#233963ad,#304d5d80);opacity:0;transition:opacity .8s ease;pointer-events:none}.quiet-hills img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease),filter .8s ease}.quiet-hills[data-scene=evening] .quiet-hills-art:after{opacity:1}.quiet-hills[data-scene=evening] img{filter:saturate(.8)}.quiet-hills-stars{position:absolute;z-index:2;right:12%;top:12%;color:#fff5c5;font-size:1.2rem;letter-spacing:.25em;opacity:0;transition:opacity .8s}.quiet-hills[data-scene=evening] .quiet-hills-stars{opacity:.9}.quiet-hills-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.quiet-hills-controls>span{color:var(--muted);font-size:.7rem}.quiet-hills-controls button{background:transparent;padding:5px 0;color:var(--ink);font-size:.75rem;text-decoration:underline;text-decoration-color:#aabc9d;text-underline-offset:5px}.quiet-hills-controls button span{font-size:1.05rem;margin-left:5px}.quiet-hills-controls button:hover{text-decoration-color:currentColor}.after-hours:has(.favorites[open]) .after-hours-content{max-width:none}.after-hours .favorites-body{min-width:0}@media(hover:hover) and (pointer:fine){.quiet-hills:hover img{transform:scale(1.035)}}@media(max-width:900px){.after-hours-aside{flex-basis:100%}.quiet-hills{margin-left:55px}.after-hours:has(.favorites[open]) .after-hours-content{flex-basis:100%}}@media(max-width:650px){.after-hours-aside{min-width:0}.quiet-hills{margin-left:0;max-width:none}.quiet-hills-controls>span{font-size:.75rem}.quiet-hills-controls button{font-size:.8rem}}@media(prefers-reduced-motion:reduce){.quiet-hills img,.quiet-hills-art:after,.quiet-hills-stars{transition:none}.quiet-hills:hover img{transform:none}}

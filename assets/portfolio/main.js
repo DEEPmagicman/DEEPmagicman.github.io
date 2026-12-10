@@ -226,3 +226,13 @@ function updateSeasonalSnow() {
 }
 updateSeasonalSnow();
 snowMotion.addEventListener('change', updateSeasonalSnow);
+
+// A small, optional change of light in the after-hours illustration.
+const sceneToggle = document.querySelector('#scene-toggle');
+sceneToggle.addEventListener('click', () => {
+  const evening = sceneToggle.getAttribute('aria-pressed') !== 'true';
+  sceneToggle.setAttribute('aria-pressed', String(evening));
+  document.querySelector('.quiet-hills').dataset.scene = evening ? 'evening' : 'day';
+  document.querySelector('#scene-caption').textContent = evening ? 'An evening in the hills' : 'A little escape to the hills';
+  sceneToggle.innerHTML = evening ? 'Bring back the daylight <span aria-hidden="true">☀</span>' : 'Bring on the evening <span aria-hidden="true">☾</span>';
+});
