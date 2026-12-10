@@ -198,3 +198,31 @@ favorites.querySelector('summary').addEventListener('click', event => {
   ], { duration: opening ? 380 : 260, easing: opening ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.4,0,1,1)' });
   favoritesAnimation.onfinish = () => { if (!opening) favorites.open = false; favoritesAnimation = null; };
 });
+
+// A quiet December-only snowfall, omitted when reduced motion is preferred.
+const snowMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function updateSeasonalSnow() {
+  const month = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', month: 'numeric' }).format(new Date());
+  const existing = document.querySelector('.seasonal-snow');
+  if (month !== '12' || snowMotion.matches) {
+    if (existing) existing.remove();
+    return;
+  }
+  if (existing) return;
+  const layer = document.createElement('div');
+  layer.className = 'seasonal-snow';
+  layer.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 20; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.style.setProperty('--snow-x', `${(i * 37 + 7) % 100}%`);
+    flake.style.setProperty('--snow-size', `${3 + (i % 3)}px`);
+    flake.style.setProperty('--snow-duration', `${18 + (i * 7 % 15)}s`);
+    flake.style.setProperty('--snow-delay', `${-(i * 3 % 28)}s`);
+    flake.style.setProperty('--snow-drift', `${i % 2 ? 22 : -20}px`);
+    layer.appendChild(flake);
+  }
+  document.body.appendChild(layer);
+}
+updateSeasonalSnow();
+snowMotion.addEventListener('change', updateSeasonalSnow);

@@ -112,3 +112,40 @@ dialog[open]{animation:dialog-arrive .48s cubic-bezier(.22,1,.36,1) both}dialog[
 @media (max-width:650px){
   .device-ensemble{display:none}
 }
+
+/* Give the flagship stories room to read, including on laptop screens. */
+@media screen and (min-width:1000px){
+  .ecosystem{grid-template-columns:minmax(280px,.85fr) minmax(0,1.65fr);margin-bottom:64px}
+  .ecosystem-header{padding:38px 34px;gap:24px;align-content:start}
+  .ecosystem-intro h3{margin:16px 0 18px}
+  .ecosystem-lead{font-size:1.1rem;line-height:1.6}
+  .ecosystem-role>p{font-size:.95rem;line-height:1.85}
+  .ecosystem-role .tags{margin:22px 0}
+  .ecosystem-stage{padding:28px 24px 24px}
+  .ecosystem-thread{padding-bottom:22px;gap:14px}
+  .ecosystem-apps{gap:20px}
+  .app-image,.clip-demo{height:clamp(215px,30vh,285px)}
+  .app-caption{padding:20px 17px;min-height:175px}
+  .app-caption h4{font-size:1.05rem;margin:10px 0}
+  .app-caption>p{font-size:.875rem;line-height:1.7;margin-bottom:20px}
+  .app-destination{font-size:.8rem}
+  .clip-demo{padding:14px}
+  .clip-glyph{height:64px;width:64px;margin-top:15px}
+  .clip-glyph>span{font-size:50px}
+  .clip-brand{font-size:15px;margin-top:9px}
+  .clip-headline{font-size:26px;margin-top:9px}
+  .clip-description{font-size:9px;margin-top:8px}
+  .clip-pill{font-size:9px;padding:6px 12px;margin-top:9px}
+  .ecosystem-platform{padding:22px 2px 2px;margin-top:24px}
+  .ecosystem-platform strong{font-size:.9rem}
+  .ecosystem-platform p{font-size:.8rem;line-height:1.7}
+  .ecosystem-platform>a{font-size:.8rem;gap:16px}
+  .ecosystem-details{padding:30px 34px 34px;gap:36px}
+  .ecosystem-details h4{font-size:1rem;margin-bottom:10px}
+  .ecosystem-details p{font-size:.875rem;line-height:1.8}
+}
+@media screen and (min-width:651px) and (max-width:999px){.ecosystem{margin-bottom:48px}.ecosystem-header{padding:34px;gap:26px}.ecosystem-stage{padding:26px}.ecosystem-apps{gap:20px}.app-caption{padding:20px}.ecosystem-details{padding:30px;gap:28px}}
+@media screen and (max-width:650px){.ecosystem{margin-bottom:42px}.ecosystem-header{padding:30px 24px;gap:25px}.ecosystem-stage{padding:24px 18px}.ecosystem-apps{gap:26px}.app-caption{padding:24px}.ecosystem-details{padding:30px 24px;gap:28px}}
+
+/* Soft December snowfall stays above the page but never blocks interaction. */
+.seasonal-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20;contain:strict}.snowflake{position:absolute;left:var(--snow-x);top:-12px;width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:#fff;box-shadow:0 0 2px 1px #8fa88d80;opacity:.65;animation:snowfall var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}@keyframes snowfall{0%{transform:translate3d(0,-10px,0)}50%{transform:translate3d(var(--snow-drift),50vh,0)}100%{transform:translate3d(0,calc(100vh + 25px),0)}}@media(prefers-reduced-motion:reduce){.seasonal-snow{display:none}}@media print{.seasonal-snow{display:none}}
