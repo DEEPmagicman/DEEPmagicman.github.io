@@ -245,3 +245,16 @@ dialog[open]{animation:dialog-arrive .48s cubic-bezier(.22,1,.36,1) both}dialog[
 }}
 /* Keep the reset affordance from shifting navigation during the transition. */
 .theme-controls{position:relative}.theme-system{position:absolute;right:0;top:calc(100% + 9px);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;z-index:12;box-shadow:0 5px 20px #142c211a}@media(max-width:650px){.header-actions .menu-toggle{order:1}.theme-controls{order:2}.theme-system{top:calc(100% + 10px);right:0}}
+
+/* Keep the introduction glow soft at the section edges and give cards breathing room. */
+.intro-band:before{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%)}
+.capability-grid{gap:clamp(20px,3vw,42px)}
+.capability-grid>div{padding:22px;border:1px solid transparent;transition:transform .3s var(--ease),background .35s ease,border-color .35s ease}
+@media(hover:hover) and (pointer:fine){.capability-grid>div:hover{background:radial-gradient(ellipse at 50% 40%,#e1edda99,transparent 80%);border-color:#d8e5d180}}
+@media(hover:hover) and (pointer:fine){:root[data-theme=dark] .capability-grid>div:hover{background:radial-gradient(ellipse at 50% 40%,#34573b99,transparent 82%);border-color:#70906a55}}
+@media(prefers-color-scheme:dark) and (hover:hover) and (pointer:fine){:root:not([data-theme]) .capability-grid>div:hover{background:radial-gradient(ellipse at 50% 40%,#34573b99,transparent 82%);border-color:#70906a55}}
+@media(max-width:650px){.capability-grid{gap:12px}.capability-grid>div{padding:20px 18px;column-gap:14px}}
+@media(prefers-reduced-motion:reduce){.capability-grid>div{transition:none}}
+/* The timeline halo belongs to the mobile dot, not the desktop arrow. */
+@media(min-width:651px){:root[data-theme=dark] .career-steps li:last-child:before{box-shadow:none}}
+@media(min-width:651px) and (prefers-color-scheme:dark){:root:not([data-theme]) .career-steps li:last-child:before{box-shadow:none}}
