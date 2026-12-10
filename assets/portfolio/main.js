@@ -182,20 +182,23 @@ glowTargets.forEach(card => card.addEventListener('pointermove', trackGlow, { pa
 const favorites = document.querySelector('.favorites');
 const favoritesBody = favorites.querySelector('.favorites-body');
 let favoritesAnimation;
+let favoritesOpening = favorites.open;
 favorites.querySelector('summary').addEventListener('click', event => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    favoritesOpening = !favorites.open;
+    return;
+  }
   event.preventDefault();
+  const opening = !favoritesOpening;
+  favoritesOpening = opening;
+  const currentHeight = favorites.open ? favoritesBody.getBoundingClientRect().height : 0;
   if (favoritesAnimation) favoritesAnimation.cancel();
-  const opening = !favorites.open;
   if (opening) favorites.open = true;
-  const height = favoritesBody.scrollHeight;
-  favoritesAnimation = favoritesBody.animate(opening ? [
-    { height: '0px', opacity: 0, transform: 'translateY(-6px)' },
-    { height: `${height}px`, opacity: 1, transform: 'translateY(0)' }
-  ] : [
-    { height: `${height}px`, opacity: 1, transform: 'translateY(0)' },
-    { height: '0px', opacity: 0, transform: 'translateY(-6px)' }
-  ], { duration: opening ? 380 : 260, easing: opening ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.4,0,1,1)' });
+  const targetHeight = opening ? favoritesBody.scrollHeight : 0;
+  favoritesAnimation = favoritesBody.animate([
+    { height: `${currentHeight}px`, opacity: currentHeight ? 1 : 0 },
+    { height: `${targetHeight}px`, opacity: opening ? 1 : 0 }
+  ], { duration: opening ? 420 : 300, easing: opening ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.4,0,1,1)' });
   favoritesAnimation.onfinish = () => { if (!opening) favorites.open = false; favoritesAnimation = null; };
 });
 
