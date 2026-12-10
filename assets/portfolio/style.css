@@ -93,3 +93,22 @@ dialog[open]{animation:dialog-arrive .48s cubic-bezier(.22,1,.36,1) both}dialog[
 @media(max-width:900px){.device-mac{width:200px;top:105px}.device-mac-screen{height:130px}.device-web-content{padding:10px 12px}.device-web-content strong{font-size:16px;margin-top:5px}.device-web-grid{margin-top:8px}.device-web-grid i{height:24px}.device-ipad{width:125px;height:186px;top:220px;left:-2px}.device-ipad-content{padding:12px 9px}.device-ipad-header{font-size:12px;margin-bottom:10px}.device-ipad-content strong{font-size:15px}.device-ipad-art{height:42px}.device-ipad-lines{gap:3px}.device-watch{right:-6px;bottom:100px;transform:rotate(12deg) scale(.7)}.hero-lab:hover .device-watch{transform:rotate(9deg) scale(.7)}}
 @media(max-width:650px){.device-mac{width:195px;right:0;top:90px}.device-ipad{width:125px;height:185px;left:3px;top:215px}.device-watch{right:0;bottom:115px}.device-label{font-size:7px}.label-swift{top:60px}.label-detail{bottom:130px;right:0}}
 @media(prefers-reduced-motion:reduce){.hero-lab:hover .device-mac{transform:rotate(5deg)}.hero-lab:hover .device-ipad{transform:rotate(-10deg)}.hero-lab:hover .device-watch{transform:rotate(12deg)}}
+
+/* Keep the full multi-device composition inside its visual frame. */
+@media (min-width: 901px){
+  .device-mac{right:28px;top:98px}
+  .device-ipad{left:28px;top:225px}
+  .device-watch{right:35px;bottom:100px}
+  .hero-lab .label-swift{left:24px}
+  .hero-lab .label-detail{right:22px;bottom:120px}
+}
+@media (min-width: 651px) and (max-width: 900px){
+  .device-mac{right:24px;top:90px}
+  .device-ipad{left:24px;top:210px}
+  .device-watch{right:24px;bottom:95px}
+  .hero-lab .label-swift{left:18px}
+  .hero-lab .label-detail{right:15px;bottom:105px}
+}
+@media (max-width:650px){
+  .device-ensemble{display:none}
+}
