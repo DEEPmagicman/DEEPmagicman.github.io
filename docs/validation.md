@@ -51,3 +51,10 @@ For deeper project stories, real approved product screenshots, team scope, and m
 - Confirmed the pointer-local glow updates its CSS coordinate when interacting with an ecosystem. Decorative overlays use `pointer-events: none`. Reduced-motion and fine-pointer gating were inspected in source; OS preference emulation was not performed.
 - Browser console showed no errors or warnings. Fixed missing whitespace in a lead sentence when its line break is hidden on mobile.
 - `npm run check` and `git diff --check` passed. No em dashes or Moment entry were added. This revision has not been pushed.
+
+## Header and career journey
+
+- Confirmed rendered header labels “Work” and “Problem solver”; the monogram is absent.
+- Confirmed the page contains no Surat text, screenshot-source caption nodes, or work-footnote row. Source credits are retained in the asset provenance file.
+- Inspected the career journey at 1440 px and 390 px. Confirmed the ordered progression and no horizontal overflow at 390 px or 320 px.
+- `npm run check` and `git diff --check` pass. These wording refinements are local and not pushed.

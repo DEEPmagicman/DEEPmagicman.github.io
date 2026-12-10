@@ -65,7 +65,7 @@ connectButton.addEventListener('click', () => {
 
 const projects = {
   mysevakart: {
-    title: 'MySevaKart', subtitle: 'A main project connecting shopping, store operations, and delivery for the Mayapur community.',
+    title: 'MySevaKart', subtitle: 'Connecting shopping, store operations, and delivery for the Mayapur community.',
     context: 'A community commerce ecosystem for Mayapur’s devotees, residents, and visitors, with separate Customer, Admin, and Rider applications.',
     contributionHeading: 'The three connected experiences',
     contributions: ['Customer: browse groceries and daily essentials, place orders, and follow order status.', 'Admin: manage products, availability, incoming orders, and delivery coordination.', 'Rider: receive assigned orders, navigate pickup and delivery, and update delivery status.'],

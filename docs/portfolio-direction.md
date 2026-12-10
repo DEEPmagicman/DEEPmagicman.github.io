@@ -107,3 +107,11 @@ Five official App Store promotional screenshots are stored locally, with per-ima
 Added soft hero/contact background glows, pointer-local card highlights, app-card lift, and link feedback. Pointer glow updates only for a fine pointer with hover and no reduced-motion preference. Touch requires no hover to discover content, and keyboard focus provides a corresponding card highlight. No continuous JavaScript animation loop or scroll listener was added. Existing reduced-motion rules are preserved and extended.
 
 Moment was suggested and then explicitly deferred by the user. It is not included in the site.
+
+## Wording and career-journey refinement
+
+At the user’s request, the header now says “Work” and “Problem solver”, with the top-left monogram removed. Public location wording uses India in the hero, about text, contact clock, and metadata. The supplied resume PDF is unchanged.
+
+Replaced the circular “www” badge with a browser-window icon. Removed both visible screenshot-source captions and the entire work-footnote row; source credits remain in the repository. Removed “Another main project” from the MySevaKart overview and “A main project” from its dialog introduction.
+
+Career progression is an ordered journey: iOS Developer, Senior iOS Developer, Team Lead. Desktop uses directional connectors; mobile uses a vertical timeline. Dates and employer remain sourced from the resume.
