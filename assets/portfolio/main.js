@@ -245,3 +245,15 @@ colorToggle.addEventListener('click', () => {
   document.querySelector('.quiet-hills').classList.toggle('color-revealed', colored);
   colorToggle.innerHTML = colored ? 'Show sketch <span aria-hidden="true">✳</span>' : 'Reveal color <span aria-hidden="true">✳</span>';
 });
+
+// Reveal a small area of color where a mouse or pen moves over the art.
+const hillsArt = document.querySelector('.quiet-hills-art');
+const pointerReveal = window.matchMedia('(hover: hover) and (pointer: fine)');
+hillsArt.addEventListener('pointermove', event => {
+  if (!pointerReveal.matches || event.pointerType === 'touch') return;
+  const rect = hillsArt.getBoundingClientRect();
+  hillsArt.style.setProperty('--reveal-x', `${event.clientX - rect.left}px`);
+  hillsArt.style.setProperty('--reveal-y', `${event.clientY - rect.top}px`);
+  hillsArt.classList.add('is-revealing');
+}, { passive: true });
+hillsArt.addEventListener('pointerleave', () => hillsArt.classList.remove('is-revealing'));
