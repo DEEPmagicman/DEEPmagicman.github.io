@@ -269,3 +269,13 @@ dialog[open]{animation:dialog-arrive .48s cubic-bezier(.22,1,.36,1) both}dialog[
 .moon-shadow{transform:translate(0,0);transition:transform .8s cubic-bezier(.4,0,.2,1)}
 @media(hover:hover){.moon-icon:hover svg{filter:drop-shadow(0 0 8px #edabc399)}.moon-icon:hover .moon-disc{fill:#edabc3}.moon-icon:hover .moon-shadow{transform:translate(32px,-22px)}}
 @media(prefers-reduced-motion:reduce){.moon-icon svg,.moon-disc,.moon-shadow{transition:none}}
+
+/* A small sign-off for anyone who wants to support the work. */
+.coffee-section{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:38px;border-bottom:1px solid var(--line)}
+.coffee-section .eyebrow{color:var(--muted)}
+.coffee-section h2{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.25;letter-spacing:-.04em;margin-top:8px}
+.coffee-section p:not(.eyebrow){color:var(--muted);font-size:.9rem;margin-top:8px}
+.coffee-link{display:inline-flex;align-items:center;gap:20px;white-space:nowrap;border:1px solid currentColor;border-radius:999px;padding:12px 19px;font-size:.85rem;transition:background .25s,color .25s,transform .25s}
+@media(hover:hover){.coffee-link:hover{background:var(--ink);color:var(--paper);transform:translateY(-3px)}}
+@media(max-width:650px){.coffee-section{align-items:flex-start;flex-direction:column;padding-block:30px;gap:18px}.coffee-section h2{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.coffee-link{transition:none}.coffee-link:hover{transform:none}}
