@@ -279,3 +279,5 @@ dialog[open]{animation:dialog-arrive .48s cubic-bezier(.22,1,.36,1) both}dialog[
 @media(hover:hover){.coffee-link:hover{background:var(--ink);color:var(--paper);transform:translateY(-3px)}}
 @media(max-width:650px){.coffee-section{align-items:flex-start;flex-direction:column;padding-block:30px;gap:18px}.coffee-section h2{font-size:1.4rem}}
 @media(prefers-reduced-motion:reduce){.coffee-link{transition:none}.coffee-link:hover{transform:none}}
+
+.coffee-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
