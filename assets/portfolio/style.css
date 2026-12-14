@@ -308,3 +308,5 @@ dialog[open]{animation:dialog-arrive .48s cubic-bezier(.22,1,.36,1) both}dialog[
   .ecosystem-map{grid-column:1/-1;grid-row:2;margin-top:32px}
   .ecosystem-details{grid-column:1/-1;grid-row:3}
 }
+
+@media(min-width:651px){.store-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
