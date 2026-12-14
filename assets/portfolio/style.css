@@ -300,3 +300,11 @@ dialog[open]{animation:dialog-arrive .48s cubic-bezier(.22,1,.36,1) both}dialog[
 @media(max-width:650px){.ecosystem-map{margin:0 24px 28px;padding:18px}.ecosystem-map-heading{display:block}.ecosystem-map-heading>p{margin-top:8px}.map-nodes,.map-nodes-four{grid-template-columns:1fr;gap:8px}.map-nodes li{padding:13px 15px}.map-journey li:not(:last-child):after{content:'↓';right:18px;top:auto;bottom:-13px;transform:none}}
 @media(prefers-reduced-motion:reduce){.map-nodes li{transition:none}.map-nodes li:hover{transform:none}}
 @media print{.ecosystem-map{background:#fff;border-color:#a9ba9b}.ecosystem-map-heading h4,.ecosystem-map-heading>p,.ecosystem-map-label,.map-nodes li span,.map-nodes li strong,.map-nodes li small{color:#193c30}.map-nodes li{border-color:#a9ba9b}}
+
+/* Keep featured app cards in the wide column when the map is present. */
+@media screen and (min-width:1000px){
+  .ecosystem-header{grid-column:1;grid-row:1}
+  .ecosystem-stage{grid-column:2;grid-row:1;min-width:0}
+  .ecosystem-map{grid-column:1/-1;grid-row:2;margin-top:32px}
+  .ecosystem-details{grid-column:1/-1;grid-row:3}
+}
